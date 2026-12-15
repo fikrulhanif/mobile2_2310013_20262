@@ -2,7 +2,7 @@
 // Pastikan HP dan Laptop terhubung ke jaringan Wi-Fi yang sama.
 
 // === DEVELOPMENT (Local) ===
-export const API_BASE_URL = "http://192.168.1.192:8000/api";
+export const API_BASE_URL = "http://192.168.1.5:8000/api";
 
 // === PRODUCTION (Railway) ===
 // export const API_BASE_URL =
@@ -16,6 +16,10 @@ export const API_ENDPOINTS = {
   UPDATE_PROFILE: `${API_BASE_URL}/profile`,
   UPDATE_PASSWORD: `${API_BASE_URL}/profile/password`,
   UPDATE_PHOTO: `${API_BASE_URL}/profile/photo`,
+  PRODUK: `${API_BASE_URL}/produk`,
+  PRODUK_REFERENSI: `${API_BASE_URL}/produk/referensi`,
+  KATEGORI: `${API_BASE_URL}/kategori`,
+  SATUAN: `${API_BASE_URL}/satuan`,
   LOGOUT: `${API_BASE_URL}/logout`,
 };
 
