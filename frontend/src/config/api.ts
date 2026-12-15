@@ -1,7 +1,12 @@
 // Ganti alamat IP ini dengan IPv4 laptop Anda (cek lewat perintah 'ipconfig' di CMD)
 // Pastikan HP dan Laptop terhubung ke jaringan Wi-Fi yang sama.
 
+// === DEVELOPMENT (Local) ===
 export const API_BASE_URL = "http://192.168.1.192:8000/api";
+
+// === PRODUCTION (Railway) ===
+// export const API_BASE_URL =
+//   "https://backend-production-73131223.up.railway.app/api";
 export const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, "");
 
 export const API_ENDPOINTS = {
@@ -17,7 +22,9 @@ export const API_ENDPOINTS = {
 export function getStorageImageUrl(path?: string | null): string | null {
   if (!path) return null;
   if (path.startsWith("http://") || path.startsWith("https://")) {
-    return path;
+    // Force HTTPS jika Railway return HTTP
+    return path.replace(/^http:/, "https:");
   }
-  return `${API_ORIGIN}/storage/${path.replace(/^\/+/, "")}`;
+  // Use /api/storage route instead of /storage symlink
+  return `${API_BASE_URL}/storage/${path.replace(/^\/+/, "")}`;
 }

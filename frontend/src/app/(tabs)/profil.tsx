@@ -150,6 +150,13 @@ export default function ProfilScreen() {
         mimeType: asset.mimeType,
       });
 
+      // Debug: Print response
+      console.log("📤 Upload Response:", {
+        success: res.success,
+        userFoto: res.user.foto,
+        fotoUrl: res.foto_url,
+      });
+
       fillProfileForm(res.user);
       await updateStoredUser(res.user);
 
@@ -276,6 +283,12 @@ export default function ProfilScreen() {
 
   const photoUrl = getStorageImageUrl(user?.foto);
 
+  // Debug: Print photo URL
+  console.log("🖼️ Photo Debug:", {
+    userFoto: user?.foto,
+    photoUrl: photoUrl,
+  });
+
   return (
     <KeyboardAvoidingView
       style={tabStyles.screenContainer}
@@ -292,10 +305,12 @@ export default function ProfilScreen() {
           <View style={tabStyles.profileAvatar}>
             {photoUrl ? (
               <Image
+                key={`avatar-${user?.foto}-${Date.now()}`}
                 source={{ uri: photoUrl }}
                 style={tabStyles.profileAvatarImage}
                 contentFit="cover"
                 transition={200}
+                cachePolicy="none"
               />
             ) : (
               <Ionicons name="person" size={40} color="#2563EB" />
