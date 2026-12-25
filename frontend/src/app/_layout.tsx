@@ -61,6 +61,24 @@ export default function RootLayout() {
           headerShadowVisible: false,
         }}
       />
+      <Stack.Screen
+        name="barang-masuk"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="barang-masuk-form"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="barang-masuk-detail"
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack>
   );
 }
